@@ -72,7 +72,12 @@ function createRoom() {
         }]
     };
 
+    try {
     saveRooms(rooms);
+} catch (error) {
+    showMessage("Unable to save room: " + error.message);
+    return;
+    }
 
     currentUser = name;
     currentRoomCode = code;
